@@ -105,3 +105,98 @@ Background: Generate a large SVG of "wavy topographic lines" and set opacity to 
 Font: Ensure you are using a serif for headings (e.g., Playfair Display, Fraunces, or Cormorant Garamond) and a clean geometric sans for data numbers (e.g., Inter or DM Sans).
 
 This system gives you permission to be "empty" because every pixel that is there feels deliberate and expensive.
+
+They want the app to feel alive, expensive, and obsessed with detail. They want it to feel less like a website and more like a physical object behind glass.
+
+Here is the "Senior Frontend Polish" Checklist. Implementing these 4 specific things will take you from "Junior MVP" to "Awwwards Nominee."
+
+1. The "Tabular" Truth (Typography Fix)
+The Problem: In your screenshot, the numbers in 125,000 probably have different widths (the '1' is skinnier than the '5'). When numbers update, the whole text jitters. It looks cheap. The Fix: Use "Tabular Lining" figures. This forces every number to have the exact same width, like a mechanical scoreboard.
+
+Tailwind Class: tabular-nums
+
+The Vibe: It feels engineered, stable, and trustworthy. Crucial for fintech.
+
+2. The "Staggered" Entrance (Animation)
+The Problem: When the dashboard loads, everything pops in at once. It feels like a glitch. The Fix: Orchestrate the entrance.
+
+The Flow:
+
+The EQUITY logo fades in.
+
+50ms later: The "Morning Brief" slides up 10px.
+
+100ms later: The "Portfolio Value" fades in.
+
+150ms later: The "Positions" list cascades in, one by one.
+
+The Tech: Use Framer Motion (standard for React). Use a staggerChildren variant.
+
+The Code Vibe:
+
+JavaScript
+
+<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+Note: That ease curve [0.16, 1, 0.3, 1] is the "Apple" ease. It starts fast and lands soft.
+
+3. The "Spotlight" Cursor (The Tanuki Lantern)
+The Problem: Standard cursors are boring. The Fix: Create a "Lantern" effect that reveals the texture of the background.
+
+The Implementation:
+
+Create a div fixed to the mouse position.
+
+Give it a radial gradient background: background: radial-gradient(600px circle at var(--x) var(--y), rgba(166, 138, 100, 0.15), transparent 40%);
+
+The Magic: Set pointer-events-none. This creates a subtle "flashlight" that follows the user's mouse, illuminating that "Guilloché Topography" texture we talked about. It makes the "empty" space feel filled with potential.
+
+4. The "Number Ticker" (The Dopamine Hit)
+The Problem: Seeing SAR 125,000 immediately is boring. The Fix: Count it up.
+
+The Effect: When the page loads, the number spins up from SAR 0 to SAR 125,000 over 1.5 seconds.
+
+Why: It adds weight to the money. It makes the user feel the "accumulation."
+
+Library: react-countup or a simple Framer Motion useSpring.
+
+The "Boss-Pleasing" Action Plan
+If you implement just this one component below, you will hit the KPI. It combines the Tabular Nums, the Stagger, and the Texture.
+
+The "Stat Card" Component (Copyable Idea):
+
+TypeScript
+
+// Concept Code - "The Expensive Stat"
+import { motion } from "framer-motion";
+
+export function ExpensiveStat({ label, value, trend }: any) {
+  return (
+    <motion.div 
+      className="group relative overflow-hidden rounded-xl border border-stone-200/50 bg-paper-50 p-6"
+      whileHover={{ y: -4 }} // Subtle lift on hover
+    >
+      {/* 1. The Lantern Glow (Only visible on hover) */}
+      <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-gradient-to-tr from-bronze-500/5 to-transparent" />
+      
+      {/* 2. The Content */}
+      <div className="relative z-10 flex flex-col gap-2">
+        <span className="font-serif text-xs tracking-widest text-stone-500 uppercase">
+          {label}
+        </span>
+        
+        {/* 3. Tabular Nums for stability */}
+        <span className="font-mono text-4xl text-charcoal-900 tabular-nums tracking-tight">
+          {value}
+        </span>
+        
+        {/* 4. The "pill" trend badge */}
+        <span className="w-fit rounded-full bg-sage-600/10 px-2 py-0.5 text-[10px] font-medium text-sage-700">
+          {trend}
+        </span>
+      </div>
+    </motion.div>
+  );
+}
+Tell your boss:
+
+"I'm implementing a physics-based animation system with tabular typography to ensure the data presentation feels institutional-grade, not just decorative."
